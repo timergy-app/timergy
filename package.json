@@ -1,6 +1,6 @@
 {
   "name": "@timergy/mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for Timergy - create scheduling polls, vote, and finalize from AI agents like Claude, GPT, and Gemini. No authentication required.",
   "type": "module",
   "bin": {
@@ -8,9 +8,15 @@
   },
   "main": "./dist/index.js",
   "exports": {
-    ".": "./dist/index.js",
-    "./client": "./dist/client.js",
-    "./tools": "./dist/tools.js"
+    ".": {
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "default": "./dist/client.js"
+    },
+    "./tools": {
+      "default": "./dist/tools.js"
+    }
   },
   "files": [
     "dist",
