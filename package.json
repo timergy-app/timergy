@@ -7,8 +7,14 @@
     "timergy-mcp": "./dist/index.js"
   },
   "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./tools": "./dist/tools.js"
+  },
   "files": [
     "dist",
+    "src",
     "README.md"
   ],
   "scripts": {
@@ -42,12 +48,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/maxzeichen/timergy",
-    "directory": "packages/mcp"
+    "url": "https://github.com/timergy-app/timergy"
   },
   "homepage": "https://timergy.com",
   "bugs": {
-    "url": "https://github.com/maxzeichen/timergy/issues"
+    "url": "https://github.com/timergy-app/timergy/issues"
   },
   "author": "Timergy <hello@timergy.com>",
   "engines": {

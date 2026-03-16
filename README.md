@@ -1,5 +1,7 @@
 # @timergy/mcp
 
+[![Smithery](https://smithery.ai/badge/timergy/timergy)](https://smithery.ai/server/timergy/timergy)
+
 MCP server for [Timergy](https://timergy.com) - the scheduling poll app. Create polls, vote on time slots, and finalize meetings directly from AI agents like Claude, ChatGPT, and Gemini.
 
 **No authentication required.** Works out of the box.
@@ -29,15 +31,32 @@ Then just ask:
 
 > "Create a poll for dinner next Friday or Saturday evening"
 
+### Smithery (Remote, no install)
+
+```
+smithery mcp add timergy/timergy
+```
+
+Or connect directly via `https://timergy--timergy.run.tools`
+
 ### Other MCP Clients
 
-Any MCP-compatible client can use this server. The transport is stdio.
+Any MCP-compatible client can use this server. Supports stdio (local) and Streamable HTTP (remote at `https://api.timergy.com/mcp`).
 
 ## Tools
 
 ### `create_poll`
 
 Create a scheduling poll with time slot options.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `title` | string | yes | Poll title |
+| `options` | array | yes | Time slots (`{start, end}` in ISO 8601 with timezone) |
+| `description` | string | no | Poll description |
+| `deadline` | string | no | Voting deadline (ISO 8601) |
+| `location` | string | no | Event location |
+| `creatorName` | string | no | Name shown as poll creator |
 
 ```
 "Create a poll called 'Team Lunch' with slots on Monday 12-13 and Tuesday 12-13"
@@ -49,6 +68,10 @@ Returns: poll URL (to share), passphrase (for admin access), option IDs.
 
 Get poll details and time slot options (no votes). Use this to retrieve option IDs before voting or finalizing.
 
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `pollId` | string | yes | Poll UUID |
+
 ```
 "Show me the details of poll abc-123"
 ```
@@ -56,6 +79,13 @@ Get poll details and time slot options (no votes). Use this to retrieve option I
 ### `vote_on_poll`
 
 Submit votes on a poll. Each vote maps a time slot to yes/maybe/no.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `pollId` | string | yes | Poll UUID |
+| `voterName` | string | yes | Name of the voter |
+| `voterEmail` | string | no | Voter email (for notifications) |
+| `votes` | array | yes | `{optionId, availability}` where availability is `yes`/`maybe`/`no` |
 
 ```
 "Vote 'yes' for Monday and 'no' for Tuesday on poll abc-123 as Max"
@@ -65,6 +95,10 @@ Submit votes on a poll. Each vote maps a time slot to yes/maybe/no.
 
 See who voted and which time slots are most popular.
 
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `pollId` | string | yes | Poll UUID |
+
 ```
 "Show me the results for poll abc-123"
 ```
@@ -72,6 +106,12 @@ See who voted and which time slots are most popular.
 ### `finalize_poll`
 
 Lock in the winning time slot. Notifies participants who provided an email.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `pollId` | string | yes | Poll UUID |
+| `optionId` | string | yes | Winning time slot UUID |
+| `passphrase` | string | no | Admin passphrase (auto-remembered from create_poll) |
 
 ```
 "Finalize poll abc-123 with the Monday slot"

@@ -6,9 +6,23 @@ import { z } from "zod";
 import type { TimergyClient } from "./client.js";
 import { randomUUID } from "crypto";
 
-// Session state: remember passphrases and voter tokens across tool calls
-const passphraseMap = new Map<string, string>(); // pollId -> passphrase
-const voterTokenMap = new Map<string, string>(); // "pollId:voterName" -> voterToken
+// Session state: remember passphrases and voter tokens across tool calls.
+// For stdio (one process per user), these are singletons.
+// For HTTP (stateless), callers should create fresh maps per request via createSessionState().
+const defaultPassphraseMap = new Map<string, string>(); // pollId -> passphrase
+const defaultVoterTokenMap = new Map<string, string>(); // "pollId:voterName" -> voterToken
+
+export interface SessionState {
+  passphraseMap: Map<string, string>;
+  voterTokenMap: Map<string, string>;
+}
+
+export function createSessionState(): SessionState {
+  return {
+    passphraseMap: new Map(),
+    voterTokenMap: new Map(),
+  };
+}
 
 export const TOOL_DESCRIPTIONS = {
   create_poll:
@@ -44,7 +58,10 @@ export async function handleToolCall(
   name: string,
   args: Record<string, unknown>,
   client: TimergyClient,
+  session?: SessionState,
 ): Promise<string> {
+  const passphraseMap = session?.passphraseMap ?? defaultPassphraseMap;
+  const voterTokenMap = session?.voterTokenMap ?? defaultVoterTokenMap;
   switch (name) {
     case "create_poll": {
       const input = z.object({
