@@ -1,0 +1,17 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      TIMERGY_API_URL:
+        type: string
+        default: "https://api.timergy.com"
+        description: "Timergy API base URL"
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['@timergy/mcp'],
+      env: {
+        TIMERGY_API_URL: config.TIMERGY_API_URL || 'https://api.timergy.com'
+      }
+    })
