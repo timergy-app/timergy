@@ -2,6 +2,8 @@
 
 MCP server for [Timergy](https://timergy.com) - the scheduling poll app. Create polls, vote on time slots, and finalize meetings directly from AI agents like Claude, ChatGPT, and Gemini.
 
+[![timergy MCP server](https://glama.ai/mcp/servers/timergy-app/timergy/badges/card.svg)](https://glama.ai/mcp/servers/timergy-app/timergy)
+
 **No authentication required.** Works out of the box.
 
 ## What is Timergy?
