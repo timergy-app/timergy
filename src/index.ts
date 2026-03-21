@@ -14,7 +14,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { TimergyClient } from "./client.js";
-import { TOOL_DESCRIPTIONS, handleToolCall } from "./tools.js";
+import { TOOL_DESCRIPTIONS, handleToolCall, stdioSession } from "./tools.js";
 
 const apiUrl = process.env.TIMERGY_API_URL || "https://api.timergy.com";
 const client = new TimergyClient(apiUrl);
@@ -22,7 +22,7 @@ const client = new TimergyClient(apiUrl);
 const server = new McpServer(
   {
     name: "timergy",
-    version: "0.1.1",
+    version: "0.2.0",
   },
   {
     instructions:
@@ -50,7 +50,7 @@ server.tool(
   },
   async (args) => {
     try {
-      const text = await handleToolCall("create_poll", args, client);
+      const text = await handleToolCall("create_poll", args, client, stdioSession());
       return { content: [{ type: "text", text }] };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e instanceof Error ? e.message : String(e)}` }], isError: true };
@@ -66,7 +66,7 @@ server.tool(
   },
   async (args) => {
     try {
-      const text = await handleToolCall("get_poll", args, client);
+      const text = await handleToolCall("get_poll", args, client, stdioSession());
       return { content: [{ type: "text", text }] };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e instanceof Error ? e.message : String(e)}` }], isError: true };
@@ -88,7 +88,7 @@ server.tool(
   },
   async (args) => {
     try {
-      const text = await handleToolCall("vote_on_poll", args, client);
+      const text = await handleToolCall("vote_on_poll", args, client, stdioSession());
       return { content: [{ type: "text", text }] };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e instanceof Error ? e.message : String(e)}` }], isError: true };
@@ -104,7 +104,7 @@ server.tool(
   },
   async (args) => {
     try {
-      const text = await handleToolCall("get_results", args, client);
+      const text = await handleToolCall("get_results", args, client, stdioSession());
       return { content: [{ type: "text", text }] };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e instanceof Error ? e.message : String(e)}` }], isError: true };
@@ -122,7 +122,7 @@ server.tool(
   },
   async (args) => {
     try {
-      const text = await handleToolCall("finalize_poll", args, client);
+      const text = await handleToolCall("finalize_poll", args, client, stdioSession());
       return { content: [{ type: "text", text }] };
     } catch (e) {
       return { content: [{ type: "text", text: `Error: ${e instanceof Error ? e.message : String(e)}` }], isError: true };

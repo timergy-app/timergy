@@ -1,6 +1,7 @@
 {
   "name": "@timergy/mcp",
-  "version": "0.1.2",
+  "version": "0.2.0",
+  "mcpName": "com.timergy/mcp",
   "description": "MCP server for Timergy - create scheduling polls, vote, and finalize from AI agents like Claude, GPT, and Gemini. No authentication required.",
   "type": "module",
   "bin": {
@@ -29,7 +30,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@modelcontextprotocol/sdk": "^1.26.0",
     "zod": "^3.24.0"
   },
   "devDependencies": {

@@ -7,14 +7,18 @@ import type { TimergyClient } from "./client.js";
 import { randomUUID } from "crypto";
 
 // Session state: remember passphrases and voter tokens across tool calls.
-// For stdio (one process per user), these are singletons.
-// For HTTP (stateless), callers should create fresh maps per request via createSessionState().
-const defaultPassphraseMap = new Map<string, string>(); // pollId -> passphrase
-const defaultVoterTokenMap = new Map<string, string>(); // "pollId:voterName" -> voterToken
-
+// For stdio (one process per user), use the singleton from stdioSession().
+// For HTTP (stateless), callers MUST create fresh maps per request via createSessionState().
 export interface SessionState {
   passphraseMap: Map<string, string>;
   voterTokenMap: Map<string, string>;
+}
+
+// Singleton for stdio mode (one process = one user, safe to share)
+let _stdioSession: SessionState | null = null;
+export function stdioSession(): SessionState {
+  if (!_stdioSession) _stdioSession = { passphraseMap: new Map(), voterTokenMap: new Map() };
+  return _stdioSession;
 }
 
 export function createSessionState(): SessionState {
@@ -58,10 +62,10 @@ export async function handleToolCall(
   name: string,
   args: Record<string, unknown>,
   client: TimergyClient,
-  session?: SessionState,
+  session: SessionState,
 ): Promise<string> {
-  const passphraseMap = session?.passphraseMap ?? defaultPassphraseMap;
-  const voterTokenMap = session?.voterTokenMap ?? defaultVoterTokenMap;
+  const passphraseMap = session.passphraseMap;
+  const voterTokenMap = session.voterTokenMap;
   switch (name) {
     case "create_poll": {
       const input = z.object({

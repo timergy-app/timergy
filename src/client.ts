@@ -93,8 +93,15 @@ export class TimergyClient {
     return data;
   }
 
-  async createPoll(input: CreatePollInput): Promise<CreatePollResult> {
-    return this.request<CreatePollResult>("POST", "/api/open/polls", input);
+  async createPoll(input: CreatePollInput & { source?: string }): Promise<CreatePollResult> {
+    const result = await this.request<CreatePollResult>("POST", "/api/open/polls", { ...input, source: input.source || "mcp" });
+    // Ensure URL is present; only override if it looks suspicious (not HTTPS and not localhost)
+    if (!result.url) {
+      result.url = `https://timergy.com/en/polls/${result.id}`;
+    } else if (!result.url.startsWith("https://") && !result.url.startsWith("http://localhost")) {
+      result.url = `https://timergy.com/en/polls/${result.id}`;
+    }
+    return result;
   }
 
   async getPoll(pollId: string): Promise<Poll> {
@@ -121,8 +128,6 @@ export class TimergyClient {
   }
 
   async finalize(pollId: string, optionId: string, adminToken: string): Promise<FinalizeResult> {
-    return this.request<FinalizeResult>("POST", `/api/open/polls/${pollId}/finalize`, { optionId }, {
-      "X-Admin-Token": adminToken,
-    });
+    return this.request<FinalizeResult>("POST", `/api/open/polls/${pollId}/finalize`, { optionId, adminToken });
   }
 }

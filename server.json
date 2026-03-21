@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.timergy/mcp",
+  "title": "Timergy",
+  "description": "Create scheduling polls, vote, and finalize times from AI agents.",
+  "repository": {
+    "url": "https://github.com/timergy-app/timergy",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@timergy/mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
